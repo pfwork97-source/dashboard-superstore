@@ -144,4 +144,6 @@ st.subheader("🍰 Distribuição de Vendas por Categoria")
 sales_by_category = filtered_df.groupby("Category")["Sales"].sum()
 st.bar_chart(sales_by_category)  # Ou use st.pie_chart se disponível; caso contrário, instale plotly
 
-
+st.subheader("📉 Vendas Acumuladas ao Longo do Tempo")
+cumulative_sales = sales_pivot.cumsum()
+st.area_chart(cumulative_sales)
