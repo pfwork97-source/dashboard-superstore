@@ -138,3 +138,10 @@ st.dataframe(top_products)
 # Rodapé
 # --------------------------------------------------
 st.caption("Dados: Sample Superstore")
+
+
+st.subheader("🍰 Distribuição de Vendas por Categoria")
+sales_by_category = filtered_df.groupby("Category")["Sales"].sum()
+st.bar_chart(sales_by_category)  # Ou use st.pie_chart se disponível; caso contrário, instale plotly
+
+
